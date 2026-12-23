@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting Ocean Litter | Ye Ban Choi</title>
+<meta name="description" content="How can we predict how much litter builds up across the five oceans when most data comes from uneven volunteer cleanups?">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#8EDCC6}a:hover{color:#C2EEE1}
+</style>
+<style>
+@media (max-width:640px){
+  h1{font-size:38px !important}
+  [style*="max-width:1100px;margin:0 auto"],[style*="max-width:1200px;margin:0 auto"]{padding-left:20px !important;padding-right:20px !important}
+}
+</style>
+</head>
+<body>
+<div style="background:#000000;color:#EAF4F2;font-family:'IBM Plex Sans', system-ui, sans-serif">
+
+<nav style="max-width:1100px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+<a href="index.html" style="font-family:'IBM Plex Mono', monospace;font-size:14px;letter-spacing:0.08em;color:#EAF4F2;text-decoration:none">YE BAN CHOI // STAR DATA</a>
+<div style="display:flex;gap:28px;flex-wrap:wrap;font-size:15px">
+<a href="index.html" style="color:#F4C55B;text-decoration:none">Missions</a>
+<a href="about.html" style="color:#AFC4C2;text-decoration:none">About</a>
+<a href="Ye_Ban_Choi_Resume.pdf" target="_blank" rel="noopener" style="color:#AFC4C2;text-decoration:none">Resume</a>
+</div>
+</nav>
+
+<header style="background:#06141A;border-top:1px solid #1C3640;border-bottom:1px solid #1C3640">
+<div style="max-width:1100px;margin:0 auto;padding:72px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-family:'IBM Plex Mono', monospace;font-size:13px;color:#8EDCC6">&gt; concept.load()</p>
+<h1 style="margin:0;font-size:52px;line-height:1.08;font-weight:700">Predicting Ocean Litter</h1>
+<p style="margin:0;font-size:20px;line-height:1.6;color:#AFC4C2;max-width:640px">How can we predict how much litter builds up across the five oceans when most data comes from uneven volunteer cleanups?</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EAF4F2;background:#000000;border:1px solid #2A4A55;border-radius:8px;padding:7px 12px">GEORGIA TECH · SOLO PROJECT</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EAF4F2;background:#000000;border:1px solid #2A4A55;border-radius:8px;padding:7px 12px">CONCEPT · MOCK DATA</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#8EDCC6;background:#000000;border:1px solid #2A4A55;border-radius:8px;padding:7px 12px">PYTHON · EXCEL</span>
+</div>
+</div>
+<div style="flex:1 1 220px;display:flex;justify-content:center"><svg aria-hidden="true" width="260" height="220" viewBox="0 0 260 220" fill="none">
+<circle cx="200" cy="48" r="22" fill="#F2D38A" opacity="0.85"/>
+<path d="M0 110 C30 95 60 95 90 110 S150 125 180 110 S230 95 260 110 V220 H0Z" fill="#0F3340"/>
+<path d="M0 140 C30 125 60 125 90 140 S150 155 180 140 S230 125 260 140 V220 H0Z" fill="#124452"/>
+<path d="M0 172 C30 157 60 157 90 172 S150 187 180 172 S230 157 260 172 V220 H0Z" fill="#165565"/>
+<g transform="rotate(-18 70 104)"><rect x="56" y="96" width="30" height="12" rx="5" fill="#6FCDB3" opacity="0.9"/><rect x="84" y="99" width="8" height="6" rx="2" fill="#6FCDB3" opacity="0.9"/></g>
+<rect x="150" y="128" width="16" height="10" rx="2" fill="#E6E9E8" opacity="0.85"/>
+<path d="M190 160 l14 -6 l10 8 l-12 6z" fill="#F2A38A" opacity="0.8"/>
+<g stroke="#8EDCC6" stroke-width="1.2" opacity="0.6"><path d="M110 185 l20 0 M110 192 l20 0 M115 180 l0 18 M125 180 l0 18"/></g>
+</svg></div>
+</div>
+</header>
+
+<div style="max-width:1100px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;padding:48px 0">
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#EAF4F2">5</span><span style="font-size:15px;color:#8FA6A4">oceans to forecast</span></div>
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#8EDCC6">3</span><span style="font-size:15px;color:#8FA6A4">models chained together: KNN, Lasso, and ARIMA</span></div>
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#EAF4F2">3</span><span style="font-size:15px;color:#8FA6A4">kinds of data: litter history, geography, and ocean conditions</span></div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:48px 0;display:flex;flex-wrap:wrap;gap:16px 48px">
+<h2 style="flex:1 1 220px;margin:0;font-size:28px;font-weight:700">The question</h2>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.7;color:#AFC4C2">
+<p style="margin:0">UNEP, the Wilson Center, and IBM teamed up to fight marine litter with analytics (<a href="https://www.ibm.com/case-studies/the-wilson-center" target="_blank" rel="noopener">see the IBM case study</a>). Their goal: collect better litter data, forecast how much litter builds up, and use that to shape policy.</p>
+<p style="margin:0">The catch is that much of the data comes from volunteer cleanups, which happen in some places and seasons more than others. I designed a strategy to collect data more evenly and predict litter volume across the five oceans.</p>
+</div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:28px;font-weight:700">The challenges</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px">
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#8EDCC6">CHALLENGE 1</span>
+<span style="font-size:19px;font-weight:700">Biased data</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Volunteer cleanups are uneven across places and times, training varies, and data can get lost on its way into a central database.</span>
+</div>
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#8EDCC6">CHALLENGE 2</span>
+<span style="font-size:19px;font-weight:700">Seasons and currents</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Weather and ocean patterns shift litter through the year, so the model has to read seasonal patterns correctly.</span>
+</div>
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#8EDCC6">CHALLENGE 3</span>
+<span style="font-size:19px;font-weight:700">Outliers</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Warming oceans and natural disasters can change how litter moves, creating unusual spikes.</span>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+<h2 style="margin:0;font-size:28px;font-weight:700">The data plan</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#AFC4C2">The model needs three kinds of data, and there are a few ways to collect it, each with a trade-off.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px">
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Historical litter data</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Types, quantities, and locations of litter collected, plus trends over time and records of natural disasters.</span>
+</div><div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Geospatial data</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Ocean regions and coastlines, with currents, winds, and other forces that move litter around.</span>
+</div><div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Oceanographic data</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Water temperature, salinity, pH, and other conditions that affect where litter collects and how it breaks down.</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px"><div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:17px;font-weight:700">Automated monitoring</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Satellites, drones, and underwater gliders that watch large areas nonstop.</span>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:auto;font-size:13px">
+<span style="display:inline-flex;gap:8px;align-items:baseline;color:#EAF4F2"><span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:#6FCDB3">PRO</span>Less human bias</span>
+<span style="display:inline-flex;gap:8px;align-items:baseline;color:#EAF4F2"><span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:#F2A38A">CON</span>Costly and slow to set up</span>
+</div></div><div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:17px;font-weight:700">Combine existing sources</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Pull from networks like NOAA&#39;s Marine Debris Program and citizen science platforms.</span>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:auto;font-size:13px">
+<span style="display:inline-flex;gap:8px;align-items:baseline;color:#EAF4F2"><span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:#6FCDB3">PRO</span>Cost-efficient</span>
+<span style="display:inline-flex;gap:8px;align-items:baseline;color:#EAF4F2"><span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:#F2A38A">CON</span>Mixed formats and units</span>
+</div></div><div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:17px;font-weight:700">Better volunteer tools</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Standard training plus a mobile app so volunteers log litter right away.</span>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:auto;font-size:13px">
+<span style="display:inline-flex;gap:8px;align-items:baseline;color:#EAF4F2"><span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:#6FCDB3">PRO</span>Better quality, less lost data</span>
+<span style="display:inline-flex;gap:8px;align-items:baseline;color:#EAF4F2"><span style="font-family:'IBM Plex Mono', monospace;font-size:11px;color:#F2A38A">CON</span>Costly to build and train</span>
+</div></div></div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+<h2 style="margin:0;font-size:28px;font-weight:700">The model, step by step</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#AFC4C2">Each step narrows the problem: group the oceans into regions, find what drives litter in each, then forecast.</p>
+</div>
+<div role="list" aria-label="Modeling pipeline: clean the data, group with KNN, select predictors with Lasso, forecast with ARIMA" style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+<div style="flex:1 1 190px;min-width:0;box-sizing:border-box;background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.08em;color:#8EDCC6">STEP 1</span>
+<span style="font-size:17px;font-weight:700">Clean</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Standardize units, reduce bias with k-means cross-validation, fill gaps with regression plus perturbation, then split into training, validation, and test sets.</span>
+</div><div aria-hidden="true" style="flex:0 0 auto;align-self:center;color:#6FCDB3;font-size:22px">&#8594;</div>
+<div style="flex:1 1 190px;min-width:0;box-sizing:border-box;background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.08em;color:#8EDCC6">STEP 2</span>
+<span style="font-size:17px;font-weight:700">Group with KNN</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Group litter records by location and region, using geospatial data like currents and winds.</span>
+</div><div aria-hidden="true" style="flex:0 0 auto;align-self:center;color:#6FCDB3;font-size:22px">&#8594;</div>
+<div style="flex:1 1 190px;min-width:0;box-sizing:border-box;background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.08em;color:#8EDCC6">STEP 3</span>
+<span style="font-size:17px;font-weight:700">Pick predictors with Lasso</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Within each group, keep only the factors that matter most, like water temperature or salinity.</span>
+</div><div aria-hidden="true" style="flex:0 0 auto;align-self:center;color:#6FCDB3;font-size:22px">&#8594;</div>
+<div style="flex:1 1 190px;min-width:0;box-sizing:border-box;background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.08em;color:#8EDCC6">STEP 4</span>
+<span style="font-size:17px;font-weight:700">Forecast with ARIMA</span>
+<span style="font-size:14px;line-height:1.55;color:#AFC4C2">Forecast litter volume over time in each group, including seasonal swings.</span>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+<h2 style="margin:0;font-size:28px;font-weight:700">Testing it on mock data</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#AFC4C2">To understand how the pieces fit, I built a mock dataset of litter records and ran it through the groups and the forecast.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<figure style="flex:1 1 360px;min-width:0;margin:0;display:flex;flex-direction:column;gap:10px">
+<div role="table" aria-label="First five rows of the mock dataset" style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;overflow:hidden">
+<div role="row" style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr 0.7fr;gap:10px;padding:12px 16px;font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.08em;color:#8FA6A4"><span role="columnheader">DATE</span><span role="columnheader">LOCATION</span><span role="columnheader">LITTER TYPE</span><span role="columnheader" style="text-align:right">QUANTITY</span></div>
+<div role="row" style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr 0.7fr;gap:10px;padding:10px 16px;border-top:1px solid #1C3640;font-size:14px;color:#EAF4F2"><span role="cell" style="font-family:'IBM Plex Mono', monospace;font-size:13px;color:#AFC4C2">2020-01-01</span><span role="cell">Southern Ocean</span><span role="cell">Fishing nets</span><span role="cell" style="font-family:'IBM Plex Mono', monospace;text-align:right">49</span></div><div role="row" style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr 0.7fr;gap:10px;padding:10px 16px;border-top:1px solid #1C3640;font-size:14px;color:#EAF4F2"><span role="cell" style="font-family:'IBM Plex Mono', monospace;font-size:13px;color:#AFC4C2">2020-01-03</span><span role="cell">Pacific Ocean</span><span role="cell">Styrofoam pieces</span><span role="cell" style="font-family:'IBM Plex Mono', monospace;text-align:right">11</span></div><div role="row" style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr 0.7fr;gap:10px;padding:10px 16px;border-top:1px solid #1C3640;font-size:14px;color:#EAF4F2"><span role="cell" style="font-family:'IBM Plex Mono', monospace;font-size:13px;color:#AFC4C2">2020-01-05</span><span role="cell">Arctic Ocean</span><span role="cell">Styrofoam pieces</span><span role="cell" style="font-family:'IBM Plex Mono', monospace;text-align:right">69</span></div><div role="row" style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr 0.7fr;gap:10px;padding:10px 16px;border-top:1px solid #1C3640;font-size:14px;color:#EAF4F2"><span role="cell" style="font-family:'IBM Plex Mono', monospace;font-size:13px;color:#AFC4C2">2020-01-07</span><span role="cell">Arctic Ocean</span><span role="cell">Microplastics</span><span role="cell" style="font-family:'IBM Plex Mono', monospace;text-align:right">18</span></div><div role="row" style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr 0.7fr;gap:10px;padding:10px 16px;border-top:1px solid #1C3640;font-size:14px;color:#EAF4F2"><span role="cell" style="font-family:'IBM Plex Mono', monospace;font-size:13px;color:#AFC4C2">2020-01-09</span><span role="cell">Arctic Ocean</span><span role="cell">Cigarette butts</span><span role="cell" style="font-family:'IBM Plex Mono', monospace;text-align:right">4</span></div>
+</div>
+<figcaption style="font-size:13px;line-height:1.5;color:#8FA6A4">The first five rows of the mock dataset.</figcaption>
+</figure>
+<figure style="flex:1.4 1 460px;min-width:0;margin:0;display:flex;flex-direction:column;gap:10px">
+<div style="background:#F4F4F4;border:1px solid #1C3640;border-radius:14px;padding:14px;overflow:hidden"><img src="images/litter-arima.jpg" alt="Forecasted marine litter volume by ARIMA with seasonality, by ocean, from mock data. The Atlantic stays highest, around 50 to 60, while the other oceans stay near 0 to 15." style="width:100%;height:auto;display:block;filter:brightness(0.92)"></div>
+<figcaption style="font-size:13px;line-height:1.5;color:#8FA6A4">My ARIMA forecast by ocean. It comes from mock data, so it shows what the output could look like, not real measurements.</figcaption>
+</figure>
+</div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:28px;font-weight:700">What I learned</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px">
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Fix the data before the model</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">The hardest part isn&#39;t the forecast. It&#39;s collecting data that isn&#39;t skewed by where and when volunteers show up.</span>
+</div>
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Design for real limits</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">The plan can bend to fit cost, volunteer capacity, and time. As the original project suggested, Bayesian surveys at the start could cut bias further.</span>
+</div>
+<div style="background:#0A1C22;border:1px solid #1C3640;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">People keep it going</span>
+<span style="font-size:15px;line-height:1.6;color:#AFC4C2">Long-term success depends on keeping the public interested in cleanups and data collection.</span>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid #1C3640;padding:32px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:15px">
+<a href="index.html" style="text-decoration:none;border:1px solid #2A4A55;border-radius:12px;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">&#8592; Back to the star map</a>
+<a href="mystery.html" style="text-decoration:none;border:1px solid #2A4A55;border-radius:12px;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Next: The SQL Murder Mystery &#8594;</a>
+</section>
+
+</div>
+
+<footer style="border-top:1px solid #1C3640">
+<div style="max-width:1100px;margin:0 auto;padding:28px 40px 40px;box-sizing:border-box;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#8FA6A4">
+<span style="font-family:'IBM Plex Mono', monospace">YE BAN CHOI // STAR DATA</span>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<a href="https://www.linkedin.com/in/yebanchoi1121" style="text-decoration:none">LinkedIn</a>
+<a href="https://github.com/yechoi1121" style="text-decoration:none">GitHub</a>
+<a href="https://medium.com/@yebanchoi1121" style="text-decoration:none">Medium</a>
+<a href="https://public.tableau.com/app/profile/ye.ban.choi" style="text-decoration:none">Tableau</a>
+</div>
+</div>
+</footer>
+
+</div>
+
+</body>
+</html>

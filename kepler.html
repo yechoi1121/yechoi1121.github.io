@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth-like Exoplanets | Ye Ban Choi</title>
+<meta name="description" content="How many of Kepler&#x27;s planets are Earth-like, orbit a Sun-like star, and sit in the zone where liquid water could exist?">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#5FA8E8}a:hover{color:#9CCBF3}
+.frow:hover .ftip{display:block !important}
+</style>
+<style>
+@media (max-width:640px){
+  h1{font-size:38px !important}
+  [style*="max-width:1100px;margin:0 auto"],[style*="max-width:1200px;margin:0 auto"]{padding-left:20px !important;padding-right:20px !important}
+}
+</style>
+</head>
+<body>
+<div style="background:#000000;color:#E6EDF5;font-family:'IBM Plex Sans', system-ui, sans-serif">
+
+<nav style="max-width:1100px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+<a href="index.html" style="font-family:'IBM Plex Mono', monospace;font-size:14px;letter-spacing:0.08em;color:#E6EDF5;text-decoration:none">YE BAN CHOI // STAR DATA</a>
+<div style="display:flex;gap:28px;flex-wrap:wrap;font-size:15px">
+<a href="index.html" style="color:#F4C55B;text-decoration:none">Missions</a>
+<a href="about.html" style="color:#AFBBCB;text-decoration:none">About</a>
+<a href="Ye_Ban_Choi_Resume.pdf" target="_blank" rel="noopener" style="color:#AFBBCB;text-decoration:none">Resume</a>
+</div>
+</nav>
+
+<header style="background:#030814;border-top:1px solid #18223A;border-bottom:1px solid #18223A">
+<div style="max-width:1100px;margin:0 auto;padding:72px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-family:'IBM Plex Mono', monospace;font-size:13px;color:#5FA8E8">&gt; mission_05.load()</p>
+<h1 style="margin:0;font-size:52px;line-height:1.08;font-weight:700">Earth-like Exoplanets</h1>
+<p style="margin:0;font-size:20px;line-height:1.6;color:#AFBBCB;max-width:640px">How many of Kepler&#39;s planets are Earth-like, orbit a Sun-like star, and sit in the zone where liquid water could exist?</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#E6EDF5;background:#000000;border:1px solid #2A3653;border-radius:8px;padding:7px 12px">NASA EXOPLANET ARCHIVE</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#5FA8E8;background:#000000;border:1px solid #2A3653;border-radius:8px;padding:7px 12px">PYTHON · PANDAS</span>
+</div>
+</div>
+<div style="flex:1 1 220px;display:flex;justify-content:center"><svg aria-hidden="true" width="220" height="220" viewBox="0 0 220 220" fill="none">
+<ellipse cx="110" cy="110" rx="100" ry="40" stroke="#2A3653" stroke-width="1.2" transform="rotate(-18 110 110)"/>
+<ellipse cx="110" cy="110" rx="70" ry="28" stroke="#2A3653" stroke-width="1.2" transform="rotate(-18 110 110)"/>
+<ellipse cx="110" cy="110" rx="42" ry="17" stroke="#2A3653" stroke-width="1.2" transform="rotate(-18 110 110)"/>
+<circle cx="110" cy="110" r="16" fill="#F4C55B"/>
+<circle cx="168" cy="96" r="7" fill="#5FA8E8"/><circle cx="170" cy="94" r="2.5" fill="#7CCB8E"/>
+<circle cx="45" cy="141" r="5" fill="#8A7FD6"/>
+<circle cx="143" cy="113" r="3.5" fill="#C98B6B"/>
+</svg></div>
+</div>
+</header>
+
+<div style="max-width:1100px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;padding:48px 0">
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#5FA8E8">2,746</span><span style="font-size:15px;color:#8794A8">confirmed Kepler planets I checked</span></div>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#F4C55B">1</span><span style="font-size:15px;color:#8794A8">passed every test: Kepler-452b</span></div>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#E6EDF5">23</span><span style="font-size:15px;color:#8794A8">pass every test when unconfirmed candidates count too</span></div>
+</section>
+
+<section style="border-top:1px solid #18223A;padding:48px 0;display:flex;flex-wrap:wrap;gap:16px 48px">
+<h2 style="flex:1 1 220px;margin:0;font-size:28px;font-weight:700">The question</h2>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.7;color:#AFBBCB">
+<p style="margin:0">NASA&#39;s Kepler telescope found thousands of possible planets by watching stars dim as planets passed in front of them.</p>
+<p style="margin:0">I wanted to know how many of those planets could resemble home: about Earth&#39;s size and orbit, circling a star like our Sun, at just the right distance for liquid water.</p>
+<figure style="margin:8px 0 0;max-width:460px;display:flex;flex-direction:column;gap:10px">
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:16px">
+<svg role="img" aria-label="Illustration of the transit method: a planet passing in front of its star makes the star dim slightly" viewBox="0 0 400 300" style="width:100%;height:auto;display:block">
+<circle cx="200" cy="95" r="70" fill="#F4C55B" opacity="0.9"/>
+<circle cx="225" cy="110" r="13" fill="#05080F"/>
+<path d="M60 110 H340" stroke="#2A3653" stroke-dasharray="4 5"/>
+<path d="M40 215 H340" stroke="#2A3653"/>
+<path d="M40 200 H150 C165 200 168 240 185 240 H215 C232 240 235 200 250 200 H360" stroke="#5FA8E8" stroke-width="2.5" fill="none"/>
+<text x="40" y="190" fill="#8794A8" font-size="11" font-family="IBM Plex Mono, monospace">STAR BRIGHTNESS</text>
+<text x="200" y="262" fill="#5FA8E8" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">DIP = PLANET PASSING</text>
+<text x="200" y="288" fill="#8794A8" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">TIME</text>
+</svg>
+</div>
+<figcaption style="font-size:13px;line-height:1.5;color:#8794A8">An illustration of how Kepler finds planets: when a planet passes in front of its star, the star dims slightly.</figcaption>
+</figure>
+</div>
+</section>
+
+<section style="border-top:1px solid #18223A;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:28px;font-weight:700">What I did, orbit by orbit</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px">
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#5FA8E8">ORBIT 1</span>
+<span style="font-size:19px;font-weight:700">Gather the data</span>
+<span style="font-size:15px;line-height:1.6;color:#AFBBCB">I downloaded the latest Kepler data from the NASA Exoplanet Archive: 9,564 possible planets, with details on each planet and its host star.</span>
+</div>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#5FA8E8">ORBIT 2</span>
+<span style="font-size:19px;font-weight:700">Clean it up</span>
+<span style="font-size:15px;line-height:1.6;color:#AFBBCB">I removed rows with missing values, leaving 9,200, and separated confirmed planets from candidates and false alarms.</span>
+</div>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#5FA8E8">ORBIT 3</span>
+<span style="font-size:19px;font-weight:700">Filter step by step</span>
+<span style="font-size:15px;line-height:1.6;color:#AFBBCB">I narrowed the list three times: Earth-size planets (0.5 to 1.5 times Earth&#39;s radius), then Sun-like stars (5,300 to 6,000 K), then planets inside each star&#39;s habitable zone.</span>
+</div>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#5FA8E8">ORBIT 4</span>
+<span style="font-size:19px;font-weight:700">Map the results</span>
+<span style="font-size:15px;line-height:1.6;color:#AFBBCB">I plotted each group across the sky and compared how the list shrank at every step.</span>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid #18223A;padding:48px 0;display:flex;flex-wrap:wrap;gap:16px 48px">
+<h2 style="flex:1 1 220px;margin:0;font-size:28px;font-weight:700">The habitable zone formula</h2>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.7;color:#AFBBCB">
+<p style="margin:0">To find each star&#39;s habitable zone, I scaled our own solar system&#39;s zone to that star&#39;s brightness.</p>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:20px 22px;font-family:'IBM Plex Mono', monospace;font-size:15px;line-height:1.9;color:#E6EDF5">
+inner edge = 0.7 AU × (R / R<sub>sun</sub>) × (T / 5,777 K)<sup>2</sup><br>
+outer edge = 1.5 AU × (R / R<sub>sun</sub>) × (T / 5,777 K)<sup>2</sup>
+</div>
+<p style="margin:0">It comes from the Stefan–Boltzmann law: a star&#39;s brightness grows with its radius squared and its temperature to the fourth power. A brighter star pushes its habitable zone farther out, by the square root of its brightness, which is where the R × T<sup>2</sup> comes from.</p>
+</div>
+</section>
+
+<section style="border-top:1px solid #18223A;padding:48px 0;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-size:28px;font-weight:700">What I found</h2>
+<div style="display:flex;gap:14px"><span style="flex:0 0 auto;font-family:'IBM Plex Mono', monospace;font-size:13px;color:#5FA8E8;padding-top:3px">01</span><p style="margin:0;font-size:16px;line-height:1.7;color:#AFBBCB">About a quarter of confirmed planets, 678 of 2,746, are roughly Earth-size.</p></div>
+<div style="display:flex;gap:14px"><span style="flex:0 0 auto;font-family:'IBM Plex Mono', monospace;font-size:13px;color:#5FA8E8;padding-top:3px">02</span><p style="margin:0;font-size:16px;line-height:1.7;color:#AFBBCB">Adding a Sun-like star cut the list to 257.</p></div>
+<div style="display:flex;gap:14px"><span style="flex:0 0 auto;font-family:'IBM Plex Mono', monospace;font-size:13px;color:#5FA8E8;padding-top:3px">03</span><p style="margin:0;font-size:16px;line-height:1.7;color:#AFBBCB">Only one also sits in its star&#39;s habitable zone: Kepler-452b, often called Earth&#39;s older cousin. Counting unconfirmed candidates adds 22 more worth watching.</p></div>
+</div>
+<figure style="flex:1 1 380px;min-width:0;margin:0;display:flex;flex-direction:column;gap:10px">
+<div role="img" aria-label="Funnel: 2,746 confirmed planets, 678 Earth-size, 257 with a Sun-like star, 1 in the habitable zone" style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.1em;color:#8794A8">CONFIRMED PLANETS LEFT AFTER EACH FILTER</span>
+<div class="frow" style="display:flex;flex-direction:column;gap:6px;position:relative">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#AFBBCB"><span>Confirmed planets</span><span style="font-family:'IBM Plex Mono', monospace;color:#E6EDF5">2,746</span></div>
+<div style="height:22px;background:#0C1426;border-radius:4px;overflow:hidden"><div style="height:100%;width:100.00%;min-width:4px;background:#4E98DA;border-radius:0 4px 4px 0"></div></div>
+<span class="ftip" role="tooltip" style="display:none;position:absolute;right:0;top:-30px;background:#0C1426;border:1px solid #2A3653;border-radius:8px;padding:4px 8px;font-size:12px;color:#E6EDF5;white-space:nowrap">2,746 of 2,746 (100%)</span>
+</div>
+<div class="frow" style="display:flex;flex-direction:column;gap:6px;position:relative">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#AFBBCB"><span>Earth-size</span><span style="font-family:'IBM Plex Mono', monospace;color:#E6EDF5">678</span></div>
+<div style="height:22px;background:#0C1426;border-radius:4px;overflow:hidden"><div style="height:100%;width:24.69%;min-width:4px;background:#4E98DA;border-radius:0 4px 4px 0"></div></div>
+<span class="ftip" role="tooltip" style="display:none;position:absolute;right:0;top:-30px;background:#0C1426;border:1px solid #2A3653;border-radius:8px;padding:4px 8px;font-size:12px;color:#E6EDF5;white-space:nowrap">678 of 2,746 (25%)</span>
+</div>
+<div class="frow" style="display:flex;flex-direction:column;gap:6px;position:relative">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#AFBBCB"><span>+ Sun-like star</span><span style="font-family:'IBM Plex Mono', monospace;color:#E6EDF5">257</span></div>
+<div style="height:22px;background:#0C1426;border-radius:4px;overflow:hidden"><div style="height:100%;width:9.36%;min-width:4px;background:#4E98DA;border-radius:0 4px 4px 0"></div></div>
+<span class="ftip" role="tooltip" style="display:none;position:absolute;right:0;top:-30px;background:#0C1426;border:1px solid #2A3653;border-radius:8px;padding:4px 8px;font-size:12px;color:#E6EDF5;white-space:nowrap">257 of 2,746 (9.4%)</span>
+</div>
+<div class="frow" style="display:flex;flex-direction:column;gap:6px;position:relative">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#AFBBCB"><span>+ Habitable zone</span><span style="font-family:'IBM Plex Mono', monospace;color:#E6EDF5">1</span></div>
+<div style="height:22px;background:#0C1426;border-radius:4px;overflow:hidden"><div style="height:100%;width:0.60%;min-width:4px;background:#F4C55B;border-radius:0 4px 4px 0"></div></div>
+<span class="ftip" role="tooltip" style="display:none;position:absolute;right:0;top:-30px;background:#0C1426;border:1px solid #2A3653;border-radius:8px;padding:4px 8px;font-size:12px;color:#E6EDF5;white-space:nowrap">1 of 2,746 (0.036%)</span>
+</div>
+</div>
+<figcaption style="font-size:13px;line-height:1.5;color:#8794A8">Each filter cut the list sharply. Only Kepler-452b made it through all three.</figcaption>
+</figure>
+</section>
+
+<section style="border-top:1px solid #18223A;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:28px;font-weight:700">What I learned</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:16px">
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Clean data is half the work</span>
+<span style="font-size:15px;line-height:1.6;color:#AFBBCB">Dropping missing values and separating confirmed planets from false alarms shaped every result that came after.</span>
+</div>
+<div style="background:#060C18;border:1px solid #18223A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Pick ranges that match the science</span>
+<span style="font-size:15px;line-height:1.6;color:#AFBBCB">Requiring a 1% match with Earth on every measure found zero planets, so I switched to ranges astronomers commonly use.</span>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid #18223A;padding:32px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:15px">
+<a href="index.html" style="text-decoration:none;border:1px solid #2A3653;border-radius:12px;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">&#8592; Back to the star map</a>
+<a href="meteor.html" style="text-decoration:none;border:1px solid #2A3653;border-radius:12px;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Next: Spotting Iron Meteorites &#8594;</a>
+</section>
+
+</div>
+
+<footer style="border-top:1px solid #18223A">
+<div style="max-width:1100px;margin:0 auto;padding:28px 40px 40px;box-sizing:border-box;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#8794A8">
+<span style="font-family:'IBM Plex Mono', monospace">YE BAN CHOI // STAR DATA</span>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<a href="https://www.linkedin.com/in/yebanchoi1121" style="text-decoration:none">LinkedIn</a>
+<a href="https://github.com/yechoi1121" style="text-decoration:none">GitHub</a>
+<a href="https://medium.com/@yebanchoi1121" style="text-decoration:none">Medium</a>
+<a href="https://public.tableau.com/app/profile/ye.ban.choi" style="text-decoration:none">Tableau</a>
+</div>
+</div>
+</footer>
+
+</div>
+
+</body>
+</html>

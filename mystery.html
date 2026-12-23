@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SQL Murder Mystery | Ye Ban Choi</title>
+<meta name="description" content="A murder in SQL City, nine tables of data, and one crime scene report to start from. I followed the clues query by query to find the killer and the person who hired him.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#EF7A6C}a:hover{color:#F6A99F}
+.ltip{display:none}
+.lrow:hover,.lrow:focus{background:#221C15}
+.lrow:hover .ltip,.lrow:focus .ltip{display:block}
+</style>
+<style>
+@media (max-width:640px){
+  h1{font-size:38px !important}
+  [style*="max-width:1100px;margin:0 auto"],[style*="max-width:1200px;margin:0 auto"]{padding-left:20px !important;padding-right:20px !important}
+}
+</style>
+</head>
+<body>
+<div style="background:#000000;color:#F2ECE2;font-family:'IBM Plex Sans', system-ui, sans-serif">
+
+<nav style="max-width:1100px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+<a href="index.html" style="font-family:'IBM Plex Mono', monospace;font-size:14px;letter-spacing:0.08em;color:#F2ECE2;text-decoration:none">YE BAN CHOI // STAR DATA</a>
+<div style="display:flex;gap:28px;flex-wrap:wrap;font-size:15px">
+<a href="index.html" style="color:#F4C55B;text-decoration:none">Missions</a>
+<a href="about.html" style="color:#C4BAAA;text-decoration:none">About</a>
+<a href="Ye_Ban_Choi_Resume.pdf" target="_blank" rel="noopener" style="color:#C4BAAA;text-decoration:none">Resume</a>
+</div>
+</nav>
+
+<header style="background:#110E0B;border-top:1px solid #302920;border-bottom:1px solid #302920">
+<div style="max-width:1100px;margin:0 auto;padding:72px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-family:'IBM Plex Mono', monospace;font-size:13px;color:#EF7A6C">&gt; mission_14.load()</p>
+<h1 style="margin:0;font-size:52px;line-height:1.08;font-weight:700">The SQL Murder Mystery</h1>
+<p style="margin:0;font-size:20px;line-height:1.6;color:#C4BAAA;max-width:640px">A murder in SQL City, nine tables of data, and one crime scene report to start from. I followed the clues query by query to find the killer and the person who hired him.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#F2ECE2;background:#000000;border:1px solid #3B3328;border-radius:8px;padding:7px 12px">SOLO PROJECT · PUZZLE</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#F2ECE2;background:#000000;border:1px solid #3B3328;border-radius:8px;padding:7px 12px">KNIGHT LAB · 9 TABLES</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C;background:#000000;border:1px solid #3B3328;border-radius:8px;padding:7px 12px">SQL · JOINS · GROUP BY</span>
+</div>
+</div>
+<div style="flex:1 1 220px;display:flex;justify-content:center"><svg aria-hidden="true" width="270" height="230" viewBox="0 0 270 230" fill="none">
+<rect x="14" y="16" width="242" height="190" rx="12" fill="#1F1A14" stroke="#3B3328" stroke-width="2"/>
+<g transform="rotate(-6 68 66)"><rect x="40" y="44" width="56" height="44" rx="3" fill="#DCC9A0"/><rect x="48" y="58" width="40" height="3" rx="1.5" fill="#8A7A5C"/><rect x="48" y="67" width="32" height="3" rx="1.5" fill="#8A7A5C"/><rect x="48" y="76" width="36" height="3" rx="1.5" fill="#8A7A5C"/></g><g transform="rotate(5 178 60)"><rect x="150" y="38" width="56" height="44" rx="3" fill="#DCC9A0"/><rect x="158" y="52" width="38" height="3" rx="1.5" fill="#8A7A5C"/><rect x="158" y="61" width="28" height="3" rx="1.5" fill="#8A7A5C"/><rect x="158" y="70" width="40" height="3" rx="1.5" fill="#8A7A5C"/></g><g transform="rotate(4 83 148)"><rect x="55" y="126" width="56" height="44" rx="3" fill="#DCC9A0"/><rect x="63" y="140" width="36" height="3" rx="1.5" fill="#8A7A5C"/><rect x="63" y="149" width="40" height="3" rx="1.5" fill="#8A7A5C"/><rect x="63" y="158" width="24" height="3" rx="1.5" fill="#8A7A5C"/></g><g transform="rotate(-4 190 144)"><rect x="162" y="122" width="56" height="44" rx="3" fill="#DCC9A0"/><rect x="170" y="136" width="40" height="3" rx="1.5" fill="#8A7A5C"/><rect x="170" y="145" width="30" height="3" rx="1.5" fill="#8A7A5C"/><rect x="170" y="154" width="34" height="3" rx="1.5" fill="#8A7A5C"/></g>
+<polyline points="68,44 178,38 190,122 83,126 68,44" stroke="#EF7A6C" stroke-width="1.6" fill="none" opacity="0.9"/>
+<circle cx="68" cy="44" r="4.5" fill="#EF7A6C" stroke="#1F1A14" stroke-width="2"/><circle cx="178" cy="38" r="4.5" fill="#EF7A6C" stroke="#1F1A14" stroke-width="2"/><circle cx="83" cy="126" r="4.5" fill="#EF7A6C" stroke="#1F1A14" stroke-width="2"/><circle cx="190" cy="122" r="4.5" fill="#EF7A6C" stroke="#1F1A14" stroke-width="2"/>
+<circle cx="214" cy="176" r="20" stroke="#DCC9A0" stroke-width="4" fill="#1F1A14" fill-opacity="0.6"/>
+<path d="M229 191 L246 208" stroke="#DCC9A0" stroke-width="6" stroke-linecap="round"/>
+</svg></div>
+</div>
+</header>
+
+<div style="max-width:1100px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;padding:48px 0">
+<div style="background:#18140F;border:1px solid #302920;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#F2ECE2">9</span><span style="font-size:15px;color:#A0968A">tables in the database</span></div>
+<div style="background:#18140F;border:1px solid #302920;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#F2ECE2">10,011</span><span style="font-size:15px;color:#A0968A">people living in SQL City</span></div>
+<div style="background:#18140F;border:1px solid #302920;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:40px;font-weight:700;color:#EF7A6C">2</span><span style="font-size:15px;color:#A0968A">names found: the killer and who hired him</span></div>
+</section>
+
+<section style="border-top:1px solid #302920;padding:48px 0;display:flex;flex-wrap:wrap;gap:16px 48px">
+<h2 style="flex:1 1 220px;margin:0;font-size:28px;font-weight:700">The question</h2>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.7;color:#C4BAAA">
+<p style="margin:0">On January 15, 2018, a murder happened in SQL City. The only lead is a crime scene report. Who did it?</p>
+<p style="margin:0">Every other fact is hidden somewhere in nine tables: people, interviews, driver&#39;s licenses, gym records, and event check-ins. Each clue has to be found by asking the right question in SQL.</p>
+<p style="margin:0;font-size:15px;color:#A0968A">The case is the <a href="https://mystery.knightlab.com/" target="_blank" rel="noopener">SQL Murder Mystery</a> by Northwestern University Knight Lab. You can play it yourself.</p>
+</div>
+</section>
+
+<section style="border-top:1px solid #302920;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+<h2 style="margin:0;font-size:28px;font-weight:700">Following the clues</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#C4BAAA">Each answer pointed to the next table. Here is the trail, with the full SQL for each step.</p>
+</div>
+<div style="display:flex;flex-direction:column"><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;padding:24px 0;border-top:1px solid #302920">
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;color:#2B2219;background:#DCC9A0;border-radius:6px;padding:4px 9px">CLUE 01</span>
+<span style="font-size:19px;font-weight:700">Read the crime scene report</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Two witnesses: one lives at the last house on Northwestern Dr, and one named Annabel lives on Franklin Ave.</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C">SQL idea: Filter with WHERE</span>
+</div>
+<div style="flex:1.7 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px"><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Read the crime scene report</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> crime_scene_report
+<span style="color:#EF7A6C">where</span> date = 20180115
+<span style="color:#EF7A6C">and</span> city = <span style="color:#DCC9A0">'SQL City'</span>
+<span style="color:#EF7A6C">and</span> type = <span style="color:#DCC9A0">'murder'</span>;</code></pre>
+</figure></div>
+</div><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;padding:24px 0;border-top:1px solid #302920">
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;color:#2B2219;background:#DCC9A0;border-radius:6px;padding:4px 9px">CLUE 02</span>
+<span style="font-size:19px;font-weight:700">Find the witnesses</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Sorting house numbers on Northwestern Dr found Morty Schapiro. A name search on Franklin Ave found Annabel Miller.</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C">SQL idea: Sort and search text</span>
+</div>
+<div style="flex:1.7 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px"><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Find the first witness: the last house on Northwestern Dr</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> person
+<span style="color:#EF7A6C">where</span> address_street_name = <span style="color:#DCC9A0">'Northwestern Dr'</span>
+<span style="color:#EF7A6C">order</span> <span style="color:#EF7A6C">by</span> address_number <span style="color:#EF7A6C">desc</span>
+<span style="color:#EF7A6C">limit</span> 1;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Find the second witness: Annabel on Franklin Ave</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> person
+<span style="color:#EF7A6C">where</span> address_street_name = <span style="color:#DCC9A0">'Franklin Ave'</span>
+<span style="color:#EF7A6C">and</span> name <span style="color:#EF7A6C">like</span> <span style="color:#DCC9A0">'Annabel%'</span>;</code></pre>
+</figure></div>
+</div><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;padding:24px 0;border-top:1px solid #302920">
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;color:#2B2219;background:#DCC9A0;border-radius:6px;padding:4px 9px">CLUE 03</span>
+<span style="font-size:19px;font-weight:700">Read their interviews</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Annabel saw the killer at her gym on January 9. Morty saw a gold member&#39;s gym bag starting with &quot;48Z&quot; and a plate with &quot;H42W&quot;.</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C">SQL idea: Join two tables</span>
+</div>
+<div style="flex:1.7 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px"><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Annabel: interview, event check-ins, license, and gym membership</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> person <span style="color:#EF7A6C">as</span> p
+<span style="color:#EF7A6C">join</span> interview <span style="color:#EF7A6C">as</span> i
+<span style="color:#EF7A6C">on</span> p.id = i.person_id
+<span style="color:#EF7A6C">join</span> facebook_event_checkin <span style="color:#EF7A6C">as</span> f
+<span style="color:#EF7A6C">on</span> p.id = f.person_id
+<span style="color:#EF7A6C">join</span> drivers_license <span style="color:#EF7A6C">as</span> d
+<span style="color:#EF7A6C">on</span> p.license_id = d.id
+<span style="color:#EF7A6C">join</span> get_fit_now_member <span style="color:#EF7A6C">as</span> g
+<span style="color:#EF7A6C">on</span> p.id = g.person_id
+<span style="color:#EF7A6C">where</span> p.id = 16371;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Morty: interview</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> interview
+<span style="color:#EF7A6C">where</span> person_id = 14887;</code></pre>
+</figure></div>
+</div><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;padding:24px 0;border-top:1px solid #302920">
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;color:#2B2219;background:#DCC9A0;border-radius:6px;padding:4px 9px">CLUE 04</span>
+<span style="font-size:19px;font-weight:700">Check the gym</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">10 people checked in on January 9. Annabel was there from 1600 to 1700, and only two others overlapped with her: Jeremy Bowers and Joe Germuska.</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C">SQL idea: Filter by date, then compare times</span>
+</div>
+<div style="flex:1.7 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px"><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Who checked in at the gym on January 9?</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> get_fit_now_check_in
+<span style="color:#EF7A6C">where</span> check_in_date = 20180109;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Look up the two members who were there with Annabel</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> get_fit_now_member
+<span style="color:#EF7A6C">where</span> id <span style="color:#EF7A6C">IN</span> (<span style="color:#DCC9A0">'48Z7A'</span>, <span style="color:#DCC9A0">'48Z55'</span>);</code></pre>
+</figure></div>
+</div><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;padding:24px 0;border-top:1px solid #302920">
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;color:#2B2219;background:#DCC9A0;border-radius:6px;padding:4px 9px">CLUE 05</span>
+<span style="font-size:19px;font-weight:700">Name the killer</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Joe has no driver&#39;s license, interview, or check-ins on file, so Jeremy was the lead. His plate, 0H42W2, also matches Morty&#39;s clue.</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C">SQL idea: Join several tables</span>
+</div>
+<div style="flex:1.7 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px"><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Match the plate clue</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> p.name, d.plate_number, g.id, g.membership_status
+<span style="color:#EF7A6C">from</span> person <span style="color:#EF7A6C">as</span> p
+<span style="color:#EF7A6C">join</span> drivers_license <span style="color:#EF7A6C">as</span> d
+<span style="color:#EF7A6C">on</span> p.license_id = d.id
+<span style="color:#EF7A6C">join</span> get_fit_now_member <span style="color:#EF7A6C">as</span> g
+<span style="color:#EF7A6C">on</span> p.id = g.person_id
+<span style="color:#EF7A6C">where</span> g.id <span style="color:#EF7A6C">like</span> <span style="color:#DCC9A0">'48Z%'</span>
+<span style="color:#EF7A6C">and</span> g.membership_status = <span style="color:#DCC9A0">'gold'</span>
+<span style="color:#EF7A6C">and</span> d.plate_number <span style="color:#EF7A6C">like</span> <span style="color:#DCC9A0">'%H42W%'</span>;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Jeremy: interview, event check-ins, license, and gym membership</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> person <span style="color:#EF7A6C">as</span> p
+<span style="color:#EF7A6C">join</span> interview <span style="color:#EF7A6C">as</span> i
+<span style="color:#EF7A6C">on</span> p.id = i.person_id
+<span style="color:#EF7A6C">join</span> facebook_event_checkin <span style="color:#EF7A6C">as</span> f
+<span style="color:#EF7A6C">on</span> p.id = f.person_id
+<span style="color:#EF7A6C">join</span> drivers_license <span style="color:#EF7A6C">as</span> d
+<span style="color:#EF7A6C">on</span> p.license_id = d.id
+<span style="color:#EF7A6C">join</span> get_fit_now_member <span style="color:#EF7A6C">as</span> g
+<span style="color:#EF7A6C">on</span> p.id = g.person_id
+<span style="color:#EF7A6C">where</span> p.id = 67318;</code></pre>
+</figure></div>
+</div><div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;padding:24px 0;border-top:1px solid #302920">
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:500;letter-spacing:0.08em;color:#2B2219;background:#DCC9A0;border-radius:6px;padding:4px 9px">CLUE 06</span>
+<span style="font-size:19px;font-weight:700">Find who hired him</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Jeremy said a woman hired him. Two people went to the SQL Symphony Concert 3 times in December 2017, and only one was a woman: Miranda Priestly. Her license matched the rest of his description.</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#EF7A6C">SQL idea: Count with GROUP BY</span>
+</div>
+<div style="flex:1.7 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px"><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Who checked in to events 3+ times in December 2017?</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> facebook_event_checkin
+<span style="color:#EF7A6C">where</span> date <span style="color:#EF7A6C">like</span> <span style="color:#DCC9A0">'%201712%'</span>
+<span style="color:#EF7A6C">group</span> <span style="color:#EF7A6C">by</span> person_id
+<span style="color:#EF7A6C">having</span> <span style="color:#EF7A6C">count</span>(*) &gt;= 3;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Narrow it to the SQL Symphony Concert</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> facebook_event_checkin
+<span style="color:#EF7A6C">where</span> date <span style="color:#EF7A6C">like</span> <span style="color:#DCC9A0">'%201712%'</span>
+<span style="color:#EF7A6C">AND</span> event_name = <span style="color:#DCC9A0">'SQL Symphony Concert'</span>
+<span style="color:#EF7A6C">group</span> <span style="color:#EF7A6C">by</span> person_id
+<span style="color:#EF7A6C">having</span> <span style="color:#EF7A6C">count</span>(*) &gt;= 3;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Check the first concert regular</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> person <span style="color:#EF7A6C">as</span> p
+<span style="color:#EF7A6C">join</span> facebook_event_checkin <span style="color:#EF7A6C">as</span> f
+<span style="color:#EF7A6C">on</span> p.id = f.person_id
+<span style="color:#EF7A6C">where</span> f.person_id = 24556;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Check the second concert regular</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> person <span style="color:#EF7A6C">as</span> p
+<span style="color:#EF7A6C">join</span> facebook_event_checkin <span style="color:#EF7A6C">as</span> f
+<span style="color:#EF7A6C">on</span> p.id = f.person_id
+<span style="color:#EF7A6C">where</span> f.person_id = 99716;</code></pre>
+</figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px;min-width:0">
+<figcaption style="font-family:'IBM Plex Mono', monospace;font-size:12px;color:#A0968A">Her driver&#39;s license</figcaption>
+<pre style="margin:0;background:#0B0907;border:1px solid #302920;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:'IBM Plex Mono', monospace;font-size:13px;line-height:1.55;color:#F2ECE2"><code><span style="color:#EF7A6C">select</span> *
+<span style="color:#EF7A6C">from</span> drivers_license
+<span style="color:#EF7A6C">where</span> id = 202298;</code></pre>
+</figure></div>
+</div></div>
+</section>
+
+<section style="border-top:1px solid #302920;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+<h2 style="margin:0;font-size:28px;font-weight:700">What I found</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#C4BAAA">Two names were left at the end: the man who did it, and the woman who paid him.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:16px">
+<div style="position:relative;overflow:hidden;background:#DCC9A0;border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;color:#2B2219">
+<span aria-hidden="true" style="position:absolute;top:20px;right:18px;transform:rotate(10deg);font-family:'IBM Plex Mono', monospace;font-size:15px;font-weight:500;letter-spacing:0.18em;color:#A3322A;border:2px solid #A3322A;border-radius:6px;padding:4px 12px;opacity:0.85">SOLVED</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;font-weight:500;letter-spacing:0.1em;color:#A3322A">THE KILLER</span>
+<span style="font-size:30px;font-weight:700;line-height:1.15">Jeremy Bowers</span>
+<ul style="margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.55"><li style="margin:0">Gold gym member, ID 48Z55</li><li style="margin:0">Car plate 0H42W2</li><li style="margin:0">At the gym at the same time as Annabel</li></ul>
+</div>
+<div style="position:relative;overflow:hidden;background:#DCC9A0;border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;color:#2B2219">
+<span aria-hidden="true" style="position:absolute;top:20px;right:18px;transform:rotate(10deg);font-family:'IBM Plex Mono', monospace;font-size:15px;font-weight:500;letter-spacing:0.18em;color:#A3322A;border:2px solid #A3322A;border-radius:6px;padding:4px 12px;opacity:0.85">SOLVED</span>
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;font-weight:500;letter-spacing:0.1em;color:#A3322A">WHO HIRED HIM</span>
+<span style="font-size:30px;font-weight:700;line-height:1.15">Miranda Priestly</span>
+<ul style="margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.55"><li style="margin:0">Red hair, 5&#39;6&quot; tall</li><li style="margin:0">Drives a Tesla Model S</li><li style="margin:0">SQL Symphony Concert 3 times in December 2017</li></ul>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+<span style="font-size:19px;font-weight:700">How the suspects narrowed</span>
+<span style="font-size:15px;color:#A0968A">Hover over a step to see the filter behind it.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:1 1 360px;min-width:0;background:#18140F;border:1px solid #302920;border-radius:14px;padding:20px 14px;display:flex;flex-direction:column;gap:2px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.08em;color:#A0968A;padding:0 12px 8px">THE KILLER</span>
+<div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#F2ECE2">10,011</span>
+<span style="font-size:15px;line-height:1.5;color:#C4BAAA">people in SQL City</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">From the person table.</span>
+</div><div aria-hidden="true" style="padding-left:118px;color:#A0968A;font-size:16px;line-height:1">&#8595;</div><div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#F2ECE2">10</span>
+<span style="font-size:15px;line-height:1.5;color:#C4BAAA">gym check-ins on January 9</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">Filter: check-in date is January 9, 2018.</span>
+</div><div aria-hidden="true" style="padding-left:118px;color:#A0968A;font-size:16px;line-height:1">&#8595;</div><div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#F2ECE2">2</span>
+<span style="font-size:15px;line-height:1.5;color:#C4BAAA">at the gym at the same time as Annabel</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">Filter: check-in times overlap hers, 1600 to 1700.</span>
+</div><div aria-hidden="true" style="padding-left:118px;color:#A0968A;font-size:16px;line-height:1">&#8595;</div><div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#EF7A6C">1</span>
+<span style="font-size:15px;line-height:1.5;color:#F2ECE2">left: Jeremy Bowers</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">Joe has no license, interview, or check-ins. Jeremy&#39;s plate also matches Morty&#39;s clue.</span>
+</div>
+</div><div style="flex:1 1 360px;min-width:0;background:#18140F;border:1px solid #302920;border-radius:14px;padding:20px 14px;display:flex;flex-direction:column;gap:2px">
+<span style="font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.08em;color:#A0968A;padding:0 12px 8px">WHO HIRED HIM</span>
+<div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#F2ECE2">20,011</span>
+<span style="font-size:15px;line-height:1.5;color:#C4BAAA">event check-ins</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">From the facebook_event_checkin table.</span>
+</div><div aria-hidden="true" style="padding-left:118px;color:#A0968A;font-size:16px;line-height:1">&#8595;</div><div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#F2ECE2">2</span>
+<span style="font-size:15px;line-height:1.5;color:#C4BAAA">went to the SQL Symphony Concert 3 times in Dec 2017</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">Group by person and keep counts of 3 or more.</span>
+</div><div aria-hidden="true" style="padding-left:118px;color:#A0968A;font-size:16px;line-height:1">&#8595;</div><div class="lrow" tabindex="0" style="position:relative;display:flex;align-items:baseline;gap:14px;padding:10px 12px;border-radius:10px;outline:none">
+<span style="flex:0 0 118px;font-family:'IBM Plex Mono', monospace;font-size:26px;font-weight:500;text-align:right;color:#EF7A6C">1</span>
+<span style="font-size:15px;line-height:1.5;color:#F2ECE2">a woman: Miranda Priestly</span>
+<span class="ltip" style="position:absolute;left:12px;right:12px;top:calc(100% - 4px);z-index:5;background:#000000;border:1px solid #4A4034;border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono', monospace;font-size:12px;line-height:1.5;color:#F2ECE2">Jeremy said &quot;she&quot;. Her license shows red hair, a Tesla Model S, and a height of 66 inches.</span>
+</div>
+</div></div>
+</section>
+
+<section style="border-top:1px solid #302920;padding:48px 0;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:28px;font-weight:700">What I learned</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px">
+<div style="background:#18140F;border:1px solid #302920;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Every clue lives in a different table</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Joining on person ID and license ID tied the facts together, the same way real data is split across tables.</span>
+</div>
+<div style="background:#18140F;border:1px solid #302920;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Counting finds patterns</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">GROUP BY with HAVING turned 20,011 event check-ins into the two people who went to the concert 3 times.</span>
+</div>
+<div style="background:#18140F;border:1px solid #302920;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:19px;font-weight:700">Small details do the narrowing</span>
+<span style="font-size:15px;line-height:1.6;color:#C4BAAA">Annabel&#39;s gym time cut 10 check-ins to 2, and the word &quot;she&quot; cut 2 concert regulars to 1.</span>
+</div>
+</div>
+</section>
+
+<section style="border-top:1px solid #302920;padding:32px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:15px">
+<a href="index.html" style="text-decoration:none;border:1px solid #3B3328;border-radius:12px;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">&#8592; Back to the star map</a>
+<a href="zenus.html" style="text-decoration:none;border:1px solid #3B3328;border-radius:12px;padding:12px 18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Next: Measuring Booth ROI &#8594;</a>
+</section>
+
+</div>
+
+<footer style="border-top:1px solid #302920">
+<div style="max-width:1100px;margin:0 auto;padding:28px 40px 40px;box-sizing:border-box;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#A0968A">
+<span style="font-family:'IBM Plex Mono', monospace">YE BAN CHOI // STAR DATA</span>
+<div style="display:flex;gap:24px;flex-wrap:wrap">
+<a href="https://www.linkedin.com/in/yebanchoi1121" style="text-decoration:none">LinkedIn</a>
+<a href="https://github.com/yechoi1121" style="text-decoration:none">GitHub</a>
+<a href="https://medium.com/@yebanchoi1121" style="text-decoration:none">Medium</a>
+<a href="https://public.tableau.com/app/profile/ye.ban.choi" style="text-decoration:none">Tableau</a>
+</div>
+</div>
+</footer>
+
+</div>
+
+</body>
+</html>
